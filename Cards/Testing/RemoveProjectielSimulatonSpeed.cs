@@ -11,7 +11,7 @@ using ClassesManagerReborn.Util;
 
 namespace WeaponClasses.Cards
 {
-    public class RemoveProjectielSimulatonSpeed : SimpleCard
+    public class RemoveProjectielSimulatonSpeed : WeaponModifierCard
     {
         internal static CardInfo card = null;
         public override CardDetails Details => new CardDetails
@@ -33,9 +33,9 @@ namespace WeaponClasses.Cards
                 }
             }
         };
-        protected override void Added(Player player, Gun gun, GunAmmo gunAmmo, CharacterData data, HealthHandler health, Gravity gravity, Block block, CharacterStatModifiers characterStats)
+        internal override void ModifyWeapon(ref WeaponStats weapon)
         {
-            gun.projectielSimulatonSpeed -= 1f;
+            weapon.ProjectileSimulationSpeed -= 1f;
         }
 
         //public override void SetupCard(CardInfo cardInfo, Gun gun, ApplyCardStats cardStats, CharacterStatModifiers statModifiers, Block block)

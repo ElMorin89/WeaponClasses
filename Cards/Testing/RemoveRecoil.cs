@@ -11,7 +11,7 @@ using ClassesManagerReborn.Util;
 
 namespace WeaponClasses.Cards
 {
-    public class RemoveRecoil : SimpleCard
+    public class RemoveRecoil : WeaponModifierCard
     {
         internal static CardInfo card = null;
         public override CardDetails Details => new CardDetails
@@ -33,9 +33,9 @@ namespace WeaponClasses.Cards
                 }
             }
         };
-        protected override void Added(Player player, Gun gun, GunAmmo gunAmmo, CharacterData data, HealthHandler health, Gravity gravity, Block block, CharacterStatModifiers characterStats)
+        internal override void ModifyWeapon(ref WeaponStats weapon)
         {
-            gun.recoil -= 500f;
+            weapon.Recoil -= 500f;
         }
     }
 }

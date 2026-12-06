@@ -1,75 +1,37 @@
 # Weapon Evolution Mod for ROUNDS
 
-This ROUNDS mod introduces new classes focused on weapon modification and evolution. As players progress through the game, they can evolve their weapons to become more powerful and efficient.
+This build starts by replacing your gun with one of five opening weapons. Pistol and shotgun can reach a second base. The other three stay on their opening gun. Shield, armor, dash, and archetypes are not in this build.
 
-## Composition
+## Categories
 
-- **[MWC] Morino Weapons Cards** - Category containing Weapon Classes (main focus of the mod)
-- **[MGC] Morino Global Cards** - Category containing generic cards that add "juice" for testing the mod standalone
-- **[MTC] Morino Test Cards** - Not intended for gameplay (toggle off this category). Used for testing game mechanics
+- **[MWC] Morino Weapons Cards** contains the five guns and their cards.
+- **[MGC] Morino Global Cards** contains six general cards: common, uncommon, and rare damage, and the same three steps for reload.
+- **[MTC] Morino Test Cards** is registered for mechanic tests. Turn this category off for a normal game.
 
-## Available Weapons
+## Opening guns
 
-Currently, there are 3 different weapon types, each with unique characteristics:
+The first card replaces your gun with that weapon's base. The linked page is the card list for that gun in this build.
 
-- **Pistol**: Precise and reliable
-- **Shotgun**: Powerful close-range weapon
-- **SMG**: Rapid-fire automatic weapon
+- **Pistol**, precise and reliable. It has upgrade cards and a second base, the SIG P320 RX. [Pistol](docs/weapons/pistol.md)
+- **Shotgun**, powerful up close. It has upgrade cards and a second base, the Benelli M4. [Shotgun](docs/weapons/shotgun.md)
+- **SMG**, rapid fire. It has a card pool and no second base. [SMG](docs/weapons/smg.md)
+- **Sniper**, one slow, hard, long-range shot. The opening card is the whole gun in this build. [Sniper](docs/weapons/sniper.md)
+- **Assault rifle**, a medium-range three-shot burst. The opening card is the whole gun in this build. [Assault rifle](docs/weapons/assault-rifle.md)
 
-## Base Weapon Stats
+## What is not in this build
 
-| STATS                    | PISTOL   | SHOTGUN  | SMG      |
-|--------------------------|----------|----------|----------|
-| damage                   | 0.70     | 0.50     | 0.30     |
-| attackSpeed              | 0.40     | 0.80     | 0.25     |
-| reloadTime               | 1.00     | 2.00     | 1.60     |
-| ammo                     | 4        | 4        | 6        |
-| numberOfProjectiles      | 1        | 4        | 1        |
-| spread                   | 0.00     | 0.20     | 0.10     |
-| projectileSpeed          | 1.00     | 2.00     | 1.50     |
-| projectielSimulatonSpeed | 1.00     | 1.00     | 2.00     |
-| drag                     | 0        | 0        | 2        |
-| destroyBulletAfter       | 0        | 0.15     | 0        |
-| autoFire                 | false    | false    | true     |
-
-## Level 2 Weapon Stats
-
-| STATS                    | PISTOL   | SHOTGUN  | SMG      |
-|--------------------------|----------|----------|----------|
-| damage                   | 1.00     | 0.70     |          |
-| attackSpeed              | 0.27     | 0.70     |          |
-| reloadTime               | 0.90     | 1.75     |          |
-| ammo                     | 8        | 8        |          |
-| numberOfProjectiles      | 1        | 4        |          |
-| spread                   | 0.00     | 0.15     |          |
-| projectileSpeed          | 1.75     | 2.00     |          |
-| projectielSimulatonSpeed | 1.00     | 1.00     |          |
-| drag                     | 0        | 0        |          |
-| destroyBulletAfter       | 0        | 0.20     |          |
-| autoFire                 | false    | false    |          |
+Shield, armor, dash, and legendary archetypes are not playable. The [shared pool](docs/shared-pool.md) and the [archetype list](docs/archetypes.md) describe cards that are not in this build. Their counts are not playable cards.
 
 ## Roadmap
 
-As the mod is in early development, there are several planned features:
-
-### Weapon Development
-- [ ] Balance Level 1 to 2 of the first 3 weapons
-- [ ] Add Level 2 upgrades
-- [ ] Add Level 3 weapons
-- [ ] Add Level 3 Upgrades
-- [ ] Add Assault Rifle (Medium range with burst of bullets)
-- [ ] Add Sniper Rifle (Long range with high damage, but slow)
-
-### Character Development
-- [ ] First draft of character class system
-- [ ] First draft of archetype system
-
-### Class System Vision
-The goal is to implement a mixed class system where progression unlocks new archetypes and legendary weapons. For example:
-- Level 2 pistol + Level 1 Character A → Legendary Weapon X
-- Level 3 pistol + Level 2 Character B → Legendary Weapon Y
+What we plan to integrate is in [ROADMAP.md](ROADMAP.md). That file is the only global list. Task status and implementation detail stay in the local tracker.
 
 ## Changelog
+
+### [v0.2.0] - 2026-12-06
+- Snapshot of the five opening guns for playtest.
+- Pistol and shotgun include their second base. The SMG has its pool and no second base. Sniper and assault rifle are opening cards only.
+- Six general damage and reload cards. The test-card category is registered and should be turned off for a normal game.
 
 ### [v0.1.0] - 2025-02-05
 - Initial release

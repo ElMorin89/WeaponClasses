@@ -11,7 +11,7 @@ using ClassesManagerReborn.Util;
 
 namespace WeaponClasses.Cards
 {
-    public class RemoveDrag : SimpleCard
+    public class RemoveDrag : WeaponModifierCard
     {
         internal static CardInfo card = null;
         public override CardDetails Details => new CardDetails
@@ -33,9 +33,9 @@ namespace WeaponClasses.Cards
                 }
             }
         };
-        protected override void Added(Player player, Gun gun, GunAmmo gunAmmo, CharacterData data, HealthHandler health, Gravity gravity, Block block, CharacterStatModifiers characterStats)
+        internal override void ModifyWeapon(ref WeaponStats weapon)
         {
-            gun.drag -= 1f;
+            weapon.Drag -= 1f;
         }
     }
 }

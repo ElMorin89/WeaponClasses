@@ -45,7 +45,7 @@ namespace WeaponClasses
     {
         private const string ModId = "morino.rounds.WeaponClasses";
         private const string ModName = "WeaponClasses";
-        public const string Version = "0.1.0"; // What version are we on (major.minor.patch)?
+        public const string Version = "0.2.0"; // What version are we on (major.minor.patch)?
         public const string ModInitials = "MWC";
         public const string TestModName = "Test Cards";
         public const string TestModInitials = "MTC";
@@ -62,6 +62,7 @@ namespace WeaponClasses
             var harmony = new Harmony(ModId);
             harmony.PatchAll();
             instance = this;
+            GameModeManager.AddHook(GameModeHooks.HookGameStart, WeaponEntryGate.OnGameStart);
 
             // test Cards
             if (testCards)
@@ -99,6 +100,14 @@ namespace WeaponClasses
             CustomCard.BuildCard<PistolCard0Upgrade1>((card) => { PistolCard0Upgrade1.card = card; });
             CustomCard.BuildCard<PistolCard0Upgrade2>((card) => { PistolCard0Upgrade2.card = card; });
             CustomCard.BuildCard<PistolCard1>((card) => { PistolCard1.card = card; });
+            CustomCard.BuildCard<ExtraRound>(card => ExtraRound.card = card);
+            CustomCard.BuildCard<HarderHits>(card => HarderHits.card = card);
+            CustomCard.BuildCard<FasterCycle>(card => FasterCycle.card = card);
+            CustomCard.BuildCard<QuickMag>(card => QuickMag.card = card);
+            CustomCard.BuildCard<HotLoad>(card => HotLoad.card = card);
+            CustomCard.BuildCard<Compensator>(card => Compensator.card = card);
+            CustomCard.BuildCard<DutyLoad>(card => DutyLoad.card = card);
+            CustomCard.BuildCard<MeasuredShot>(card => MeasuredShot.card = card);
 
 
             // Shotgun Class
@@ -112,11 +121,33 @@ namespace WeaponClasses
             CustomCard.BuildCard<ShotgunCard0Upgrade1>((card) => { ShotgunCard0Upgrade1.card = card; });
             CustomCard.BuildCard<ShotgunCard0Upgrade2>((card) => { ShotgunCard0Upgrade2.card = card; });
             CustomCard.BuildCard<ShotgunCard1>((card) => { ShotgunCard1.card = card; });
+            CustomCard.BuildCard<ExtraShell>(card => ExtraShell.card = card);
+            CustomCard.BuildCard<HeavierShot>(card => HeavierShot.card = card);
+            CustomCard.BuildCard<TighterChoke>(card => TighterChoke.card = card);
+            CustomCard.BuildCard<ExtraPellet>(card => ExtraPellet.card = card);
+            CustomCard.BuildCard<ShortStroke>(card => ShortStroke.card = card);
+            CustomCard.BuildCard<SnapLoad>(card => SnapLoad.card = card);
+            CustomCard.BuildCard<ClosePattern>(card => ClosePattern.card = card);
+            CustomCard.BuildCard<FirmStock>(card => FirmStock.card = card);
 
 
             // SMG Class
             CustomCard.BuildCard<SMGCard>((card) => { SMGCard.card = card; });
             CustomCard.BuildCard<SMGMoreAmmo>((card) => { SMGMoreAmmo.card = card; });
+            CustomCard.BuildCard<ExtraStick>(card => ExtraStick.card = card);
+            CustomCard.BuildCard<HarderSpray>(card => HarderSpray.card = card);
+            CustomCard.BuildCard<FasterSpray>(card => FasterSpray.card = card);
+            CustomCard.BuildCard<TighterSpray>(card => TighterSpray.card = card);
+            CustomCard.BuildCard<QuickSwap>(card => QuickSwap.card = card);
+            CustomCard.BuildCard<MagChange>(card => MagChange.card = card);
+            CustomCard.BuildCard<TrackedSpray>(card => TrackedSpray.card = card);
+            CustomCard.BuildCard<LongSpray>(card => LongSpray.card = card);
+
+            // Assault rifle
+            CustomCard.BuildCard<AssaultRifleCard>(card => AssaultRifleCard.card = card);
+
+            // Sniper
+            CustomCard.BuildCard<SniperCard>(card => SniperCard.card = card);
         }
     }
 

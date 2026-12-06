@@ -3,7 +3,7 @@ using ModsPlus;
 
 namespace WeaponClasses.Cards
 {
-    public class UncommonMoreDamage : SimpleCard
+    public class UncommonMoreDamage : WeaponModifierCard
     {
         internal static CardInfo card = null;
         public override CardDetails Details => new CardDetails
@@ -25,9 +25,9 @@ namespace WeaponClasses.Cards
                 }
             }
         };
-        protected override void Added(Player player, Gun gun, GunAmmo gunAmmo, CharacterData data, HealthHandler health, Gravity gravity, Block block, CharacterStatModifiers characterStats)
+        internal override void ModifyWeapon(ref WeaponStats weapon)
         {
-            gun.damage *= 1.25f;
+            weapon.Damage *= 1.25f;
         }
     }
 }

@@ -3,6 +3,10 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
+# Local agent kit and task tracker. The global plan stays in ROADMAP.md.
+.local/
+.env
+
 # User-specific files
 *.rsuser
 *.suo
@@ -10,6 +14,7 @@
 *.userosscache
 *.sln.docstates
 *.dll
+!dist/WeaponClasses.dll
 *.zip
 
 # User-specific files (MonoDevelop/Xamarin Studio)

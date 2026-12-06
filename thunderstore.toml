@@ -1,0 +1,35 @@
+[config]
+schemaVersion = "0.0.1"
+
+[package]
+namespace = "POGGO"
+name = "WeaponClasses"
+versionNumber = "0.2.0"
+description = "Five opening guns for ROUNDS. Pistol and shotgun reach a second base. The SMG has a pool and no second base. Sniper and assault rifle are opening cards only."
+websiteUrl = "https://github.com/ElMorin89/WeaponClasses"
+containsNsfwContent = false
+
+[package.dependencies]
+willis81808-UnboundLib = "3.2.14"
+Pykess-ModdingUtils = "0.4.8"
+Root-Classes_Manager_Reborn = "1.5.5"
+Root-RarityLib = "1.2.8"
+Root-CardThemeLib = "1.1.7"
+CrazyCoders-RarityBundle = "0.1.0"
+willis81808-ModsPlus = "1.6.2"
+RoundsModding-AllThePatch = "1.0.0"
+
+[build]
+icon = "./icon.png"
+readme = "./README.md"
+outdir = "./build"
+
+[[build.copy]]
+source = "./dist/WeaponClasses.dll"
+target = "WeaponClasses.dll"
+
+[publish]
+communities = ["rounds"]
+
+[publish.categories]
+rounds = ["Custom Cards"]

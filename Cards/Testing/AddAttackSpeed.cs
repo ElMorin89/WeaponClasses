@@ -11,7 +11,7 @@ using ClassesManagerReborn.Util;
 
 namespace WeaponClasses.Cards
 {
-    public class AddAttackSpeed : SimpleCard
+    public class AddAttackSpeed : WeaponModifierCard
     {
         internal static CardInfo card = null;
         public override CardDetails Details => new CardDetails
@@ -33,9 +33,9 @@ namespace WeaponClasses.Cards
                 }
             }
         };
-        protected override void Added(Player player, Gun gun, GunAmmo gunAmmo, CharacterData data, HealthHandler health, Gravity gravity, Block block, CharacterStatModifiers characterStats)
+        internal override void ModifyWeapon(ref WeaponStats weapon)
         {
-            gun.attackSpeed += 0.1f;
+            weapon.AttackSpeed += 0.1f;
         }
     }
 }

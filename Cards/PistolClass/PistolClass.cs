@@ -25,6 +25,18 @@ namespace WeaponClasses.Cards
             {
                 new CardInfo[] { PistolCard0Upgrade0.card, PistolCard0Upgrade1.card, PistolCard0Upgrade2.card }
             }, 1);
+
+            while (!(ExtraRound.card && HarderHits.card && FasterCycle.card && QuickMag.card && HotLoad.card)) yield return null;
+            ClassesRegistry.Register(ExtraRound.card, CardType.Card, PistolCard0.card);
+            ClassesRegistry.Register(HarderHits.card, CardType.Card, PistolCard0.card);
+            ClassesRegistry.Register(FasterCycle.card, CardType.Card, PistolCard0.card);
+            ClassesRegistry.Register(QuickMag.card, CardType.Card, PistolCard0.card);
+            ClassesRegistry.Register(HotLoad.card, CardType.Card, PistolCard0.card);
+
+            while (!(Compensator.card && DutyLoad.card && MeasuredShot.card)) yield return null;
+            ClassesRegistry.Register(Compensator.card, CardType.Card, PistolCard0.card);
+            ClassesRegistry.Register(DutyLoad.card, CardType.Card, PistolCard0.card);
+            ClassesRegistry.Register(MeasuredShot.card, CardType.Card, PistolCard0.card);
         }
     }
 }

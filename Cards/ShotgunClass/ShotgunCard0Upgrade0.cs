@@ -12,7 +12,7 @@ using ClassesManagerReborn.Util;
 
 namespace WeaponClasses.Cards
 {
-    public class ShotgunCard0Upgrade0 : SimpleCard
+    public class ShotgunCard0Upgrade0 : WeaponModifierCard
     {
         internal static CardInfo card = null;
         public override void Callback()
@@ -38,9 +38,9 @@ namespace WeaponClasses.Cards
                 }
             }
         };
-        protected override void Added(Player player, Gun gun, GunAmmo gunAmmo, CharacterData data, HealthHandler health, Gravity gravity, Block block, CharacterStatModifiers characterStats)
+        internal override void ModifyWeapon(ref WeaponStats weapon)
         {
-            gun.spread *= 0.75f;
+            weapon.Spread *= 0.75f;
         }
     }
 }

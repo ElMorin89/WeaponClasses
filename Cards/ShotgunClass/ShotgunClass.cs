@@ -26,6 +26,18 @@ namespace WeaponClasses.Cards
             {
                 new CardInfo[] { ShotgunCard0Upgrade0.card, ShotgunCard0Upgrade1.card, ShotgunCard0Upgrade2.card }
             }, 1);
+
+            while (!(ExtraShell.card && HeavierShot.card && TighterChoke.card && ExtraPellet.card && ShortStroke.card)) yield return null;
+            ClassesRegistry.Register(ExtraShell.card, CardType.Card, ShotgunCard0.card);
+            ClassesRegistry.Register(HeavierShot.card, CardType.Card, ShotgunCard0.card);
+            ClassesRegistry.Register(TighterChoke.card, CardType.Card, ShotgunCard0.card);
+            ClassesRegistry.Register(ExtraPellet.card, CardType.Card, ShotgunCard0.card);
+            ClassesRegistry.Register(ShortStroke.card, CardType.Card, ShotgunCard0.card);
+
+            while (!(SnapLoad.card && ClosePattern.card && FirmStock.card)) yield return null;
+            ClassesRegistry.Register(SnapLoad.card, CardType.Card, ShotgunCard0.card);
+            ClassesRegistry.Register(ClosePattern.card, CardType.Card, ShotgunCard0.card);
+            ClassesRegistry.Register(FirmStock.card, CardType.Card, ShotgunCard0.card);
         }
     }
 }

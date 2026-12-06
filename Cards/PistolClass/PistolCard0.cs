@@ -12,8 +12,10 @@ using ClassesManagerReborn.Util;
 
 namespace WeaponClasses.Cards
 {
-    public class PistolCard0 : SimpleCard
+    public class PistolCard0 : WeaponProfileCard
     {
+        internal const float BaseRecoil = 60f;
+        internal const float ProjectileDiameterMm = 9.01f;
         internal static CardInfo card = null;
         public override void Callback()
         {
@@ -80,24 +82,22 @@ namespace WeaponClasses.Cards
                 }
             }
         };
-        public override void SetupCard(CardInfo cardInfo, Gun gun, ApplyCardStats cardStats, CharacterStatModifiers statModifiers, Block block)
+        internal override WeaponStats BaseStats => new WeaponStats
         {
-            gun.dontAllowAutoFire = true;
-        }
-        protected override void Added(Player player, Gun gun, GunAmmo gunAmmo, CharacterData data, HealthHandler health, Gravity gravity, Block block, CharacterStatModifiers characterStats)
-        {
-            gun.damage = 0.7f;
-            gun.attackSpeed = 0.4f;
-            gun.reloadTime = 1.0f;
-            gunAmmo.maxAmmo = 4;
-            gun.numberOfProjectiles = 1;
-            gun.spread = 0f;
-            gun.projectileSpeed = 1f;
-            gun.projectielSimulatonSpeed = 1f;
-            gun.drag = 0f;
-            gun.destroyBulletAfter = 0f;
-            gun.recoil = 1f;
-        }
+            Damage = 0.7f,
+            AttackSpeed = 0.4f,
+            ReloadTime = 1f,
+            Ammo = 4,
+            Projectiles = 1,
+            Spread = 0f,
+            ProjectileSpeed = 1f,
+            ProjectileSimulationSpeed = 1f,
+            Drag = 0f,
+            BulletLifetime = 1.10f,
+            DisallowAutofire = true,
+            Recoil = BaseRecoil,
+            ProjectileRadiusBonus = ProjectileDiameterMm * WeaponStats.ProjectileRadiusPerMillimeter,
+        };
     }
 }
 

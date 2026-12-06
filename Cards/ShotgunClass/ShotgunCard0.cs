@@ -12,8 +12,10 @@ using ClassesManagerReborn.Util;
 
 namespace WeaponClasses.Cards
 {
-    public class ShotgunCard0 : SimpleCard
+    public class ShotgunCard0 : WeaponProfileCard
     {
+        internal const float BaseRecoil = 90f;
+        internal const float ProjectileDiameterMm = 2.29f; // No. 8 birdshot
         internal static CardInfo card = null;
         public override void Callback()
         {
@@ -80,22 +82,21 @@ namespace WeaponClasses.Cards
                 }
             }
         };
-        public override void SetupCard(CardInfo cardInfo, Gun gun, ApplyCardStats cardStats, CharacterStatModifiers statModifiers, Block block)
+        internal override WeaponStats BaseStats => new WeaponStats
         {
-            gun.dontAllowAutoFire = true;
-        }
-        protected override void Added(Player player, Gun gun, GunAmmo gunAmmo, CharacterData data, HealthHandler health, Gravity gravity, Block block, CharacterStatModifiers characterStats)
-        {
-            gun.damage = 0.5f;
-            gun.attackSpeed = 0.8f;
-            gun.reloadTime = 2f;
-            gunAmmo.maxAmmo = 4;
-            gun.numberOfProjectiles = 4;
-            gun.spread = 0.2f;
-            gun.projectileSpeed = 2f;
-            gun.projectielSimulatonSpeed = 1f;
-            gun.drag = 0f;
-            gun.destroyBulletAfter = 0.15f;
-        }
+            Damage = 0.5f,
+            AttackSpeed = 0.8f,
+            ReloadTime = 2f,
+            Ammo = 4,
+            Projectiles = 4,
+            Spread = 0.2f,
+            ProjectileSpeed = 2f,
+            ProjectileSimulationSpeed = 1f,
+            Drag = 0f,
+            BulletLifetime = 0.15f,
+            DisallowAutofire = true,
+            Recoil = BaseRecoil,
+            ProjectileRadiusBonus = ProjectileDiameterMm * WeaponStats.ProjectileRadiusPerMillimeter,
+        };
     }
 }
