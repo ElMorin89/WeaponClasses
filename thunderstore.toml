@@ -32,4 +32,4 @@ target = "WeaponClasses.dll"
 communities = ["rounds"]
 
 [publish.categories]
-rounds = ["Custom Cards"]
+rounds = ["custom-cards"]
